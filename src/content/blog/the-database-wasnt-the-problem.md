@@ -39,9 +39,10 @@ A pool of a hundred is exhausted, every further request waits for a slot, waitin
 
 The three bars below are the same arithmetic, on a log scale so that two and twenty thousand fit in one picture.
 
-![Three cases of the same arithmetic: 2, 2,000 and 20,000 connections in flight, against a pool of 100](/figs/in-flight.svg)
-
-*Connections held at one instant = requests per second × seconds per request. The dashed line is the Postgres default of 100 client connections.*
+<figure>
+  <img src="/figs/in-flight.svg" alt="Three cases of the same arithmetic: 2, 2,000 and 20,000 connections in flight, against a pool of 100" width="900" height="300">
+  <figcaption>Connections held at one instant = requests per second × seconds per request. The dashed line is the Postgres default of 100 client connections.</figcaption>
+</figure>
 
 The fourth row is easy to miss because nothing in the application changed. The cache did: a deploy renamed a key, a batch of TTLs expired together, eviction ran under memory pressure, or a hundred processes noticed the same missing value in the same second and all went off to compute it. One counter says whether a cache was answering at all: four milliseconds on a query that takes forty without one. The moment the cache stops answering, the database starts seeing traffic that used to stop one hop earlier.
 
