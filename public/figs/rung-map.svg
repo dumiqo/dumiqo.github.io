@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-labelledby="map-title map-desc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="map-title">Seven rungs ordered by what they cost and whether they can be undone</title>
+  <desc id="map-desc">Row one is paid in an engineer's time and undone in an afternoon: query shape and indexes, cache, connection pool. Row two is paid in money and undone with a maintenance window: read replicas, a larger machine. Row three changes the shape of the data: partitioning, and sharding, which cannot be undone because joins and transactions leave the database.</desc>
+
+  <style>
+    /* Loaded through an &lt;img&gt;: both palettes live here. */
+    .fg { fill: #1a1a1a; }
+    .muted { fill: #6b6862; }
+    .chip { fill: none; stroke: #1a1a1a; stroke-opacity: 0.35; }
+    .hard { fill: #2f5d50; fill-opacity: 0.1; stroke: #2f5d50; stroke-dasharray: 5 4; }
+    .band { stroke: #1a1a1a; stroke-opacity: 0.12; }
+
+    @media (prefers-color-scheme: dark) {
+      .fg { fill: #ecebe6; }
+      .muted { fill: #9a968c; }
+      .chip { fill: none; stroke: #ecebe6; stroke-opacity: 0.35; }
+      .hard { fill: #86c7ab; fill-opacity: 0.12; stroke: #86c7ab; stroke-dasharray: 5 4; }
+      .band { stroke: #ecebe6; stroke-opacity: 0.12; }
+    }
+  </style>
+
+  <text x="20" y="30" class="fg" font-size="14" font-weight="600">Seven rungs, ordered by what they cost and whether they can be undone</text>
+
+  <line x1="20" y1="48" x2="880" y2="48" class="band" stroke-width="1"/>
+
+  <g class="muted" font-size="11">
+    <text x="20" y="96">paid in an engineer's time</text>
+    <text x="20" y="112">undone in an afternoon</text>
+    <text x="20" y="161">paid in money</text>
+    <text x="20" y="177">undone with a maintenance window</text>
+    <text x="20" y="226">changes the shape of the data</text>
+    <text x="20" y="242">not undone at all</text>
+  </g>
+
+  <g class="chip" stroke-width="1">
+    <rect x="260" y="84" width="190" height="32" rx="4"/>
+    <rect x="460" y="84" width="100" height="32" rx="4"/>
+    <rect x="570" y="84" width="120" height="32" rx="4"/>
+    <rect x="260" y="149" width="170" height="32" rx="4"/>
+    <rect x="440" y="149" width="170" height="32" rx="4"/>
+    <rect x="260" y="214" width="150" height="32" rx="4"/>
+  </g>
+  <rect x="420" y="214" width="140" height="32" rx="4" class="hard" stroke-width="1.5"/>
+
+  <g class="fg" font-size="12">
+    <text x="270" y="105">Query shape and indexes</text>
+    <text x="470" y="105">Cache</text>
+    <text x="580" y="105">Connection pool</text>
+    <text x="270" y="170">Read replicas</text>
+    <text x="450" y="170">A larger machine</text>
+    <text x="270" y="235">Partitioning</text>
+    <text x="430" y="235">Sharding</text>
+  </g>
+
+  <g class="muted" font-size="11">
+    <text x="700" y="96">less work per request,</text>
+    <text x="700" y="112">no retry storm</text>
+    <text x="700" y="161">the same work,</text>
+    <text x="700" y="177">spread over more</text>
+    <text x="700" y="226">fewer joins,</text>
+    <text x="700" y="242">fewer transactions</text>
+  </g>
+
+  <text x="420" y="264" class="muted" font-size="11">cannot be undone</text>
+
+  <text x="20" y="300" class="muted" font-size="11">Inside a row the order does not matter; between rows it is the price that decides.</text>
+</svg>
