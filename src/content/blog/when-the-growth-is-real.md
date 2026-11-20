@@ -55,3 +55,5 @@ Which leaves the peak. On the peak the job is to stay up rather than to serve ev
 
 One number comes out of this: requests per second times seconds per request. Everything below it on the list is a price, and the last rung is paid in joins and transactions that do not come back.
 
+Beyond the price list sits changing the store: reads into a search index or an analytics engine, writes into a queue. That is not a rung, because the new store has its own ceiling, its own irreversibility and a problem the old one never had - two truths to reconcile per row. The ladder answers how much capacity the database has, not whether the database is the right place for the work.
+
