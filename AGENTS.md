@@ -61,6 +61,14 @@ silently dead series is not — if the project stalls, publish the retrospective
 - Feeds are per language: `/rss.xml` (EN) and `/ru/rss.xml` (RU), both from `src/lib/feed.ts`.
 - `draft: true` in frontmatter keeps a post out of the build, the index, and the feed — in either
   language, and independently: the English version can be live while the Russian one is not.
+- **A draft is never committed.** A draft may sit in the working tree — that is how `astro dev`
+  renders it in real layout at `/writing/<slug>/` — but it stays untracked. `draft: false` plus a
+  commit is the publication; there is no second switch. A committed draft is public even when the
+  build hides it: the repo is public and git history keeps the blob.
+- **Never `git add -A` or `git add .`** Stage files by path. Before `push`, run
+  `git status --porcelain` and check that nothing under `src/content/blog/` is untracked or
+  modified unless that exact file is what is being published. Untracked is the only state that is
+  not public — it is the default state for anything unfinished.
 - Deploy is `main` → GitHub Pages via `.github/workflows/deploy.yml`. Repo name is
   `dumiqo.github.io` on purpose: no `base` path, so the custom domain drops in later without
   changing URLs.
