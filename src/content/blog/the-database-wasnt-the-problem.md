@@ -30,9 +30,9 @@ That makes "what do we do about the database" a premature question. Five differe
 
 The first three are visible in those numbers. The last two are what I should have checked and did not.
 
-I take the third row, because it is where a database gets blamed for something it did not do. Connections can sit at their maximum while requests per second stay flat, and nothing on the rps graph explains the gap. The bridge between the two is time. I take ten milliseconds per query as the working number; it does not have to be exact to make the point. Two hundred requests per second at ten milliseconds is two connections in flight at any instant, which is why nobody looks. Keep the ten milliseconds and add the zeros: two hundred thousand requests per second is two thousand in flight, against a Postgres default of a hundred client connections.
+I take the third row, because it is where a database gets blamed for something it did not do. Connections can sit at their maximum while requests per second stay flat, and nothing on the rps graph explains the gap. The bridge between the two is time. I take ten milliseconds per query as the working number; it does not have to be exact to make the point. Two hundred requests per second at ten milliseconds is two connections in flight at any instant, which is why nobody looks. I keep the ten milliseconds and add the zeros: two hundred thousand requests per second is two thousand in flight, against a Postgres default of a hundred client connections.
 
-Make the query ten times slower and the same traffic needs twenty thousand, or two hundred times the default. The second failure mode needs no extra traffic at all: ten times the latency at today's rate puts twenty connections in flight and looks comfortable, while the same ten times at the new rate puts twenty thousand and is not a pool in any sense.
+I make the query ten times slower: the same traffic needs twenty thousand, or two hundred times the default. The second failure mode needs no extra traffic at all: ten times the latency at today's rate puts twenty connections in flight and looks comfortable, while the same ten times at the new rate puts twenty thousand and is not a pool in any sense.
 
 A pool of a hundred is exhausted, every further request waits for a slot, waiting counts as latency, latency triggers the caller's timeout, and the caller's retry arrives as a new request at a database that was already full. The load did not grow. The time per request did.
 
@@ -53,7 +53,7 @@ The answer I should have given is an order of questions, short enough to remembe
 2. Is the growth real? I compare requests per second against the number of clients and the number of attempts.
 3. Which factor grew: queries per request, attempts, cache misses, time per query, or the topology?
 4. I name the limit, then add capacity in order of price. On the peak, the job is to protect the system, not to serve everything.
-5. Shard last, and say the price out loud.
+5. I shard last, and say the price out loud.
 
 Questions four and five are the whole of the next post: what the limit actually is, and what each rung of that ladder costs.
 
