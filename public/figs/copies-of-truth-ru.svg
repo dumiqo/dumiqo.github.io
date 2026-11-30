@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-labelledby="copiesru-title copiesru-desc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="copiesru-title">Один вопрос, четыре отвечающих</title>
+  <desc id="copiesru-desc">База отвечает на вопрос без лага, и исправлять в ней нечего. У каждой более быстрой копии есть лаг, способ инвалидации и то, что обязано существовать, чтобы неверный ответ вообще можно было исправить: новый URL у границы, версия внутри ключа в cache приложения, версия для проверки у projection, сверка у индекса. Projection - единственная копия, которую можно пересобрать реплеем, и единственная, которая сама никогда не истекает.</desc>
+
+  <style>
+    /* Loaded through an &lt;img&gt;: both palettes live here. */
+    .fg { fill: #1a1a1a; }
+    .muted { fill: #6b6862; }
+    .chip { fill: none; stroke: #1a1a1a; stroke-opacity: 0.3; }
+    .band { stroke: #1a1a1a; stroke-opacity: 0.12; }
+    .truth { fill: #2f5d50; fill-opacity: 0.08; stroke: #2f5d50; stroke-opacity: 0.5; }
+
+    @media (prefers-color-scheme: dark) {
+      .fg { fill: #ecebe6; }
+      .muted { fill: #9a968c; }
+      .chip { fill: none; stroke: #ecebe6; stroke-opacity: 0.3; }
+      .band { stroke: #ecebe6; stroke-opacity: 0.12; }
+      .truth { fill: #86c7ab; fill-opacity: 0.12; stroke: #86c7ab; stroke-opacity: 0.6; }
+    }
+  </style>
+
+  <text x="20" y="28" class="fg" font-size="14" font-weight="600">Один вопрос, четыре отвечающих</text>
+  <text x="20" y="46" class="muted" font-size="12">Каково значение этой строки прямо сейчас?</text>
+
+  <line x1="20" y1="64" x2="880" y2="64" class="band" stroke-width="1"/>
+
+  <g class="muted" font-size="11">
+    <text x="32" y="84">копия</text>
+    <text x="300" y="84">лаг</text>
+    <text x="450" y="84">чем инвалидируется</text>
+    <text x="700" y="84">что нужно, чтобы исправить</text>
+  </g>
+
+  <g class="chip" stroke-width="1">
+    <rect x="20" y="94" width="860" height="32" rx="4"/>
+    <rect x="20" y="134" width="860" height="32" rx="4"/>
+    <rect x="20" y="174" width="860" height="32" rx="4"/>
+    <rect x="20" y="214" width="860" height="32" rx="4"/>
+  </g>
+
+  <g class="fg" font-size="12">
+    <text x="32" y="115">Edge cache, HTTP и CDN</text>
+    <text x="32" y="155">Cache приложения</text>
+    <text x="32" y="195">Read model, projection</text>
+    <text x="32" y="235">Поисковый индекс, аналитика</text>
+
+    <text x="300" y="115">TTL протокола</text>
+    <text x="300" y="155">TTL или правило</text>
+    <text x="300" y="195">очередь или ничто</text>
+    <text x="300" y="235">поток</text>
+
+    <text x="450" y="115">смена адреса</text>
+    <text x="450" y="155">удаление ключа</text>
+    <text x="450" y="195">следующая запись</text>
+    <text x="450" y="235">переиндексация</text>
+
+    <text x="700" y="115">новый URL</text>
+    <text x="700" y="155">версия внутри ключа</text>
+    <text x="700" y="195">версия для проверки</text>
+    <text x="700" y="235">сверка</text>
+  </g>
+
+  <rect x="20" y="262" width="860" height="34" rx="4" class="truth" stroke-width="1.5"/>
+  <text x="32" y="284" class="fg" font-size="12" font-weight="600">База</text>
+  <text x="300" y="284" class="muted" font-size="12">нет</text>
+  <text x="450" y="284" class="muted" font-size="12">следующая запись</text>
+  <text x="700" y="284" class="muted" font-size="12">ничего</text>
+
+  <text x="20" y="330" class="muted" font-size="11">Projection - единственная копия, которую можно пересобрать реплеем, и единственная, которая сама никогда не истекает.</text>
+</svg>

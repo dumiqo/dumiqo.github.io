@@ -33,6 +33,8 @@ Personal site and writing of Konstantin Kim (`dumiqo`). Public, real name, Engli
    decision* as the anchor — a spec revision, a task, a plan, a backlog ticket — not a reason to
    accept a summary.
 
+6. **The vault owns the text; this repo receives it.** The Russian body and the style rules behind it live in the vault (`Projects/Личный бренд и блог/`, `voice.md`), and a post reaches `src/content/blog/` by copying, not by rewriting. A body that differs from the vault version is a bug to report, not an edit to make: an "improved" sentence here forks the source silently, and the next copy either overwrites it or the two drift apart.
+
 ## Cadence
 
 One piece a week, **Wednesday evening**: the topic is chosen in that same session, and the edit
