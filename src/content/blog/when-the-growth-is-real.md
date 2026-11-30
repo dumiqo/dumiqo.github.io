@@ -8,10 +8,9 @@ part: 2
 draft: false
 ---
 
-
 Suppose the growth is real. No retry wave to remove, no fan-out to fix, no slow dependency to unblock, no cache that stopped answering, no replica that dropped out and pushed its reads onto the primary. The previous post listed those five ways a database takes traffic it did not earn. This one is about the case where none of them applies: the database is genuinely too small, and the only useful answer is a number.
 
-Two thousand queries are in flight at any instant: 200,000 requests per second, ten milliseconds per query, so 200,000 × 0.01 = 2,000 of them waiting at once. That multiplication is the working assumption carried over from the previous post, which took ten milliseconds as its number. A Postgres default allows a hundred client connections, and the first number does not get smaller on a bigger machine.
+2,000 queries are in flight at any instant: 200,000 requests per second, ten milliseconds per query, so 200,000 × 0.01 = 2,000 of them waiting at once. That multiplication is the working assumption carried over from the previous post, which took ten milliseconds as its number. A Postgres default allows a hundred client connections, and the first number does not get smaller on a bigger machine.
 
 The second number is not a wall but a curve. With a hundred connections, what the database can sustain is a hundred divided by how long a query holds one: 100,000 requests per second at a millisecond, 10,000 at ten, 1,000 at a hundred. Even at a millisecond the pool stops at half the target, which is why Figure 1 puts the target above the whole curve.
 
@@ -56,4 +55,3 @@ Which leaves the peak. On the peak the job is to stay up rather than to serve ev
 One number comes out of this: requests per second times seconds per request. Everything below it on the list is a price, and the last rung is paid in joins and transactions that do not come back.
 
 Beyond the price list sits changing the store: reads into a search index or an analytics engine, writes into a queue. That is not a rung, because the new store has its own ceiling, its own irreversibility and a problem the old one never had - two truths to reconcile per row. The ladder answers how much capacity the database has, not whether the database is the right place for the work.
-

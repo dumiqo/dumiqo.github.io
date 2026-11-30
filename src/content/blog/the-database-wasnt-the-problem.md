@@ -8,7 +8,6 @@ part: 1
 draft: false
 ---
 
-
 The question came at the end of a mock interview. A service's database takes 200 requests per second today; what happens when it takes 200,000? I said I would look at the expensive queries and probably move something to a distributed store, maybe Raft, maybe Paxos. The interviewer scored it 3 out of 10. Both of those words are about getting machines to agree with each other. Neither of them adds capacity, and capacity was the question.
 
 Nothing in that answer was wrong about Raft. The words are correct and the question they answer is not the one that was asked. The load a database sees is a product:
@@ -31,7 +30,7 @@ That makes "what do we do about the database" a premature question. Five differe
 
 The first three are visible in those numbers. The last two are what I should have checked and did not.
 
-Take the third row, because it is where a database gets blamed for something it did not do. Connections can sit at their maximum while requests per second stay flat, and nothing on the rps graph explains the gap. The bridge between the two is time. Take ten milliseconds per query as the working number; it does not have to be exact to make the point. Two hundred requests per second at ten milliseconds is two connections in flight at any instant, which is why nobody looks. Keep the ten milliseconds and add the zeros: two hundred thousand requests per second is two thousand in flight, against a Postgres default of a hundred client connections.
+I take the third row, because it is where a database gets blamed for something it did not do. Connections can sit at their maximum while requests per second stay flat, and nothing on the rps graph explains the gap. The bridge between the two is time. I take ten milliseconds per query as the working number; it does not have to be exact to make the point. Two hundred requests per second at ten milliseconds is two connections in flight at any instant, which is why nobody looks. Keep the ten milliseconds and add the zeros: two hundred thousand requests per second is two thousand in flight, against a Postgres default of a hundred client connections.
 
 Make the query ten times slower and the same traffic needs twenty thousand, or two hundred times the default. The second failure mode needs no extra traffic at all: ten times the latency at today's rate puts twenty connections in flight and looks comfortable, while the same ten times at the new rate puts twenty thousand and is not a pool in any sense.
 
@@ -46,14 +45,14 @@ The three bars below are the same arithmetic, on a log scale so that two and twe
 
 The fourth row is easy to miss because nothing in the application changed. The cache did: a deploy renamed a key, a batch of TTLs expired together, eviction ran under memory pressure, or a hundred processes noticed the same missing value in the same second and all went off to compute it. One counter says whether a cache was answering at all: four milliseconds on a query that takes forty without one. The moment the cache stops answering, the database starts seeing traffic that used to stop one hop earlier.
 
-The fifth row is not about traffic. A read replica drops out and every read moves to the primary. A migration takes a lock and a queue of writers builds up behind it. A nightly report starts at the same moment as the peak. A CDN is switched off and the images come from your own origin. None of that shows up as requests per second, and all of it shows up as a database that is suddenly too small.
+The fifth row is not about traffic. A read replica drops out and every read moves to the primary. A migration takes a lock and a queue of writers builds up behind it. A nightly report starts at the same moment as the peak. A CDN is switched off and the images come from the server itself. None of that shows up as requests per second, and all of it shows up as a database that is suddenly too small.
 
 The answer I should have given is an order of questions, short enough to remember under pressure.
 
 1. Is this reads or writes, peak or average, what is the latency budget, and does a read have to see its own write?
-2. Is the growth real? Compare requests per second against the number of clients and the number of attempts.
+2. Is the growth real? I compare requests per second against the number of clients and the number of attempts.
 3. Which factor grew: queries per request, attempts, cache misses, time per query, or the topology?
-4. Name the limit, then add capacity in order of price. On the peak, the job is to protect the system, not to serve everything.
+4. I name the limit, then add capacity in order of price. On the peak, the job is to protect the system, not to serve everything.
 5. Shard last, and say the price out loud.
 
 Questions four and five are the whole of the next post: what the limit actually is, and what each rung of that ladder costs.
