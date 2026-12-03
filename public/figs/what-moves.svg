@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-labelledby="moves-title moves-desc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="moves-title">Three things can move, and only the last one moves the truth</title>
+  <desc id="moves-desc">Rows can move inside one database, work can move into a queue, and ownership can move across a boundary. The first two leave one answer per question and are paid for in sharding and in delay: sharding takes joins and transactions out of the database, delay shows up as the age of the oldest unsent row. The third moves the truth itself, so every owner answers on its own, and the price is an agreement with a saga, a test and an alert behind each pair of boundaries.</desc>
+
+  <style>
+    /* Loaded through an &lt;img&gt;: both palettes live here. */
+    .fg { fill: #1a1a1a; }
+    .muted { fill: #6b6862; }
+    .chip { fill: none; stroke: #1a1a1a; stroke-opacity: 0.3; }
+    .band { stroke: #1a1a1a; stroke-opacity: 0.12; }
+    .truth { fill: #2f5d50; fill-opacity: 0.08; stroke: #2f5d50; stroke-opacity: 0.5; }
+
+    @media (prefers-color-scheme: dark) {
+      .fg { fill: #ecebe6; }
+      .muted { fill: #9a968c; }
+      .chip { fill: none; stroke: #ecebe6; stroke-opacity: 0.3; }
+      .band { stroke: #ecebe6; stroke-opacity: 0.12; }
+      .truth { fill: #86c7ab; fill-opacity: 0.12; stroke: #86c7ab; stroke-opacity: 0.6; }
+    }
+  </style>
+
+  <text x="20" y="28" class="fg" font-size="14" font-weight="600">Three things can move, and only the last one moves the truth</text>
+  <text x="20" y="46" class="muted" font-size="12">The first two keep one answer per question. The third gives every owner its own.</text>
+
+  <line x1="20" y1="64" x2="880" y2="64" class="band" stroke-width="1"/>
+
+  <g class="muted" font-size="12" font-weight="600">
+    <text x="145" y="86">A row</text>
+    <text x="395" y="86">Work</text>
+    <text x="645" y="86">The truth</text>
+  </g>
+
+  <rect x="645" y="96" width="235" height="178" rx="4" class="truth" stroke-width="1"/>
+
+  <g class="chip" stroke-width="1">
+    <rect x="145" y="96" width="235" height="54" rx="4"/>
+    <rect x="395" y="96" width="235" height="54" rx="4"/>
+    <rect x="145" y="158" width="235" height="54" rx="4"/>
+    <rect x="395" y="158" width="235" height="54" rx="4"/>
+    <rect x="145" y="220" width="235" height="54" rx="4"/>
+    <rect x="395" y="220" width="235" height="54" rx="4"/>
+  </g>
+
+  <g class="muted" font-size="11">
+    <text x="20" y="126">what moves</text>
+    <text x="20" y="188">who answers</text>
+    <text x="20" y="250">what it costs</text>
+  </g>
+
+  <g class="fg" font-size="12">
+    <text x="157" y="118">rows, by key</text>
+    <text x="407" y="118">work, in time</text>
+    <text x="657" y="118">ownership</text>
+    <text x="157" y="180">one database</text>
+    <text x="407" y="180">one database, later</text>
+    <text x="657" y="180">one per owner</text>
+    <text x="157" y="242">sharding</text>
+    <text x="407" y="242">delay</text>
+    <text x="657" y="242">an agreement</text>
+  </g>
+
+  <g class="muted" font-size="11">
+    <text x="157" y="136">one database, no second owner</text>
+    <text x="407" y="136">the write commits, the send waits</text>
+    <text x="657" y="136">a database per owner</text>
+    <text x="157" y="198">every row, every question</text>
+    <text x="407" y="198">same answer, read later</text>
+    <text x="657" y="198">every question, one answer each</text>
+    <text x="157" y="260">joins leave the database</text>
+    <text x="407" y="260">age of the oldest unsent row</text>
+    <text x="657" y="260">a saga, one test, one alert</text>
+  </g>
+</svg>
